@@ -7,6 +7,7 @@ import { ProblemProvider } from "./hooks/useProblemsContext";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ProtectedRoute from "./components/ProtectedRoute";
+import ErrorBoundary from "./components/ErrorBoundary";
 
 import Home from "./pages/Home";
 import Problems from "./pages/Problems";
@@ -21,7 +22,8 @@ import NotFound from "./pages/NotFound";
 
 export default function App() {
   return (
-    <ToastProvider>
+    <ErrorBoundary>
+      <ToastProvider>
       <ProblemProvider>
         <AuthProvider>
           <CityProvider>
@@ -71,5 +73,6 @@ export default function App() {
         </AuthProvider>
       </ProblemProvider>
     </ToastProvider>
+    </ErrorBoundary>
   );
 }
